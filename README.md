@@ -1,3 +1,12 @@
+> **Archived (2026-12-20)** — This repository is archived and no longer actively maintained.
+>
+> **Why this project is being retired:**
+> - **High toolchain and maintenance overhead relative to guarantee scope:** External TLA+/JSON glue codegen grew into a 6-runtime stack (Node, Java/TLC, Rust with pinned `rustfmt`, Lean, and Python) with fragmented profile versions (`v2`/`v5`/`v6`). Coarse whole-file hashing produced false-stale failures on unrelated changes while only sealing narrow finite wrappers.
+> - **Language-level verified compilation:** Agent-native formally verified languages such as Anthropic's Rattle (+ AnTT) integrate `requires`/`ensures` contracts and machine-checked proofs directly at the language, MIR, and verified compiler-backend level, addressing the underlying problem far deeper than an external wrapper generator.
+> - **Practical production path:** In `parangsae`, direct Rust capability/typestate types combined with `Kani`, `proptest`, `cargo-mutants`, and standalone TLC models (`OrderLifecycle.tla`, `PmCarrySlice.tla`, `ManifestWrite.tla`, `IngestSegment.tla`) deliver stronger day-to-day guarantees with much lower operational cost.
+
+---
+
 # Specification Guided Development
 
 Generate domain code from TLA+ state models. SGD runs TLC, checks the finite operation protocol with Lean, and emits TypeScript or Rust domain code with injected ports for application effects.
